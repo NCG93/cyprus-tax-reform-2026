@@ -1,0 +1,108 @@
+{
+  "jurisdiction": "Cyprus",
+  "reform_name": "Cyprus Tax Reform 2026",
+  "effective_date": "2026-01-01",
+  "source": "https://connorlegalllc.com/cyprus-tax-reform-2026-what-businesses-directors-investors-must-know/",
+  "curator": "Connor Legal LLC",
+  "curator_url": "https://connorlegalllc.com/",
+  "disclaimer": "For illustrative and reference purposes only. Not legal or tax advice. Consult qualified Cyprus counsel before acting.",
+  "corporate_income_tax": {
+    "pre_2026": 0.125,
+    "post_2026": 0.15,
+    "notes": "Aligned with OECD Pillar Two 15% global minimum effective tax rate."
+  },
+  "ip_box_regime": {
+    "deduction_rate": 0.80,
+    "effective_tax_rate_pre_2026": 0.025,
+    "effective_tax_rate_post_2026": 0.03,
+    "qualifying_assets": [
+      "patents",
+      "software copyrights",
+      "supplementary protection certificates",
+      "plant varieties",
+      "orphan drug designations"
+    ],
+    "ineligible_assets": [
+      "trademarks",
+      "brand names",
+      "logos",
+      "marketing IP"
+    ],
+    "capital_gains_on_disposal": {
+      "rate": 0.0,
+      "condition": "if disposal is capital in nature"
+    },
+    "nexus_approach": true,
+    "reference_url": "https://connorlegalllc.com/ip-box-cyprus-achieve-2-5-tax-rate-unlock-innovation-in-2025/"
+  },
+  "dividend_taxation": {
+    "withholding_on_actual_dividends_domiciled_residents": {
+      "pre_2026": 0.17,
+      "post_2026": 0.05
+    },
+    "withholding_on_dividends_non_dom": 0.0,
+    "deemed_dividend_distribution": {
+      "pre_2026": {
+        "applied_to_percent_of_profits": 0.70,
+        "rate": 0.17,
+        "in_force": true
+      },
+      "post_2026": {
+        "in_force": false,
+        "notes": "Abolished from 1 January 2026."
+      }
+    }
+  },
+  "loss_carry_forward_years": {
+    "pre_2026": 5,
+    "post_2026": 7
+  },
+  "rental_income_defence_contribution": {
+    "pre_2026": 0.03,
+    "post_2026": 0.0,
+    "notes": "Abolished."
+  },
+  "stamp_duty": {
+    "pre_2026": "Broad application to commercial contracts, financing documents, share purchase agreements",
+    "post_2026": "Repealed for most commercial transactions. Retained for real estate, insurance, and specific financial instruments."
+  },
+  "personal_income_tax": {
+    "mandatory_filing_age_threshold": 25,
+    "notes_post_2026": "All Cyprus tax residents aged 25 and over must file an income tax return regardless of income level. Previous income-based exemptions no longer apply."
+  },
+  "new_special_regimes_post_2026": {
+    "cryptocurrency_transactions_rate": 0.08,
+    "employee_stock_options_rate": 0.08,
+    "ex_gratia_termination_payments": {
+      "rate": 0.20,
+      "first_amount_exempt_eur": 200000,
+      "employer_deductible": true
+    }
+  },
+  "non_domicile_regime": {
+    "base_duration_years": 17,
+    "extension_available_post_2026": true,
+    "extension_period_years": 5,
+    "max_extensions": 2,
+    "extension_lump_sum_eur": 250000,
+    "total_max_duration_years": 27,
+    "tax_on_dividend_income": 0.0,
+    "tax_on_passive_interest": 0.0,
+    "tax_on_capital_gains": 0.0,
+    "capital_gains_exception": "Cyprus-situated immovable property",
+    "reference_url": "https://connorlegalllc.com/cyprus-tax-residency-2025-master-the-60-day-rule-and-non-dom-status-for-maximum-tax-efficiency/"
+  },
+  "director_liability_post_2026": {
+    "regime": "Explicitly limited",
+    "notes": "Personal liability for company tax debts now confined to defined circumstances (fraud, wilful default, specific negligence). Ends broad prior exposure."
+  },
+  "comparison_ip_box_eu": [
+    { "jurisdiction": "Cyprus (post-2026)", "effective_rate": 0.03, "deduction_rate": 0.80 },
+    { "jurisdiction": "Cyprus (pre-2026)", "effective_rate": 0.025, "deduction_rate": 0.80 },
+    { "jurisdiction": "Belgium", "effective_rate": 0.0444, "deduction_rate": 0.85, "notes": "capped at 100% pre-tax income" },
+    { "jurisdiction": "Luxembourg", "effective_rate": 0.052, "deduction_rate": 0.80 },
+    { "jurisdiction": "Netherlands", "effective_rate": 0.07, "deduction_rate": null, "notes": "reduced rate, no deduction" },
+    { "jurisdiction": "France", "effective_rate": 0.10, "deduction_rate": null, "notes": "reduced rate, no deduction" },
+    { "jurisdiction": "United Kingdom", "effective_rate": 0.10, "deduction_rate": null, "notes": "reduced rate, no deduction" }
+  ]
+}

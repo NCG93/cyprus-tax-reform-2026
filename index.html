@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyprus IP Box Calculator (2026) — Effective Tax Rate</title>
+<meta name="description" content="Interactive calculator for the Cyprus IP Box regime under the 2026 Tax Reform. Compute effective tax rate on qualifying IP income (3% post-reform, was 2.5%). Curated by Connor Legal LLC." />
+<meta name="author" content="Connor Legal LLC" />
+<link rel="canonical" href="https://ncg93.github.io/cyprus-tax-reform-2026/" />
+<style>
+  :root {
+    --brand-green: #578F7C;
+    --brand-green-dark: #3D7261;
+    --text: #131313;
+    --muted: #666;
+    --bg: #FBFCFA;
+    --card-bg: #FFFFFF;
+    --border: #E5E5E5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Times New Roman', Georgia, serif;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+    line-height: 1.5;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+  header { margin-bottom: 32px; text-align: center; }
+  h1 { color: var(--brand-green); font-weight: 400; margin: 0 0 8px; font-size: 32px; }
+  .subtitle { color: var(--muted); font-style: italic; margin: 0; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 { color: var(--brand-green); font-weight: 400; margin: 0 0 16px; font-size: 22px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+  .field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+  }
+  .field input:focus { outline: none; border-color: var(--brand-green); }
+  .field .help { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+  .toggle button {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .toggle button.active {
+    background: var(--brand-green);
+    color: white;
+    font-weight: 600;
+  }
+  .result {
+    background: var(--brand-green);
+    color: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .result .label { font-size: 13px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+  .result .value { font-size: 36px; font-weight: 300; margin: 4px 0; }
+  .result .detail { font-size: 14px; opacity: 0.9; }
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .compare-cell {
+    background: var(--bg);
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .compare-cell .label { font-size: 12px; color: var(--muted); }
+  .compare-cell .value { font-size: 22px; color: var(--brand-green); font-weight: 500; margin-top: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  table th, table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  table th { color: var(--brand-green); font-weight: 600; }
+  table tr.highlight { background: rgba(87, 143, 124, 0.08); font-weight: 600; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 32px 0 8px;
+    line-height: 1.6;
+  }
+  footer a { color: var(--brand-green); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .disclaimer { font-size: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Cyprus IP Box Calculator</h1>
+    <p class="subtitle">Effective tax rate on qualifying IP income — 2026 Tax Reform</p>
+  </header>
+
+  <div class="card">
+    <h2>Compute your effective rate</h2>
+
+    <div class="toggle">
+      <button id="btn-2026" class="active" onclick="setMode('2026')">Post-2026 Reform (15%)</button>
+      <button id="btn-pre" onclick="setMode('pre')">Pre-2026 (12.5%)</button>
+    </div>
+
+    <div class="field">
+      <label for="revenue">Qualifying IP revenue (€)</label>
+      <input type="number" id="revenue" value="1000000" min="0" step="10000" oninput="compute()" />
+      <div class="help">Gross revenue from qualifying IP assets (patents, software copyrights, plant varieties, orphan drugs, SPCs).</div>
+    </div>
+
+    <div class="field">
+      <label for="costs">Direct R&amp;D + attributable costs (€)</label>
+      <input type="number" id="costs" value="200000" min="0" step="10000" oninput="compute()" />
+      <div class="help">Deductible expenses directly associated with the IP asset.</div>
+    </div>
+
+    <div class="field">
+      <label for="nexus">Nexus fraction (0.00 – 1.00)</label>
+      <input type="number" id="nexus" value="1.00" min="0" max="1" step="0.01" oninput="compute()" />
+      <div class="help">Qualifying expenditure ÷ overall expenditure. Nexus &lt; 1 limits the deduction. Most in-house R&amp;D = 1.00.</div>
+    </div>
+
+    <div class="result">
+      <div class="label">Effective tax rate</div>
+      <div class="value" id="effective-rate">—</div>
+      <div class="detail" id="rate-detail">—</div>
+    </div>
+
+    <div class="comparison">
+      <div class="compare-cell">
+        <div class="label">Tax under standard rate</div>
+        <div class="value" id="standard-tax">—</div>
+      </div>
+      <div class="compare-cell">
+        <div class="label">Tax under IP Box</div>
+        <div class="value" id="ipbox-tax">—</div>
+      </div>
+    </div>
+
+    <div class="comparison" style="margin-top: 8px;">
+      <div class="compare-cell">
+        <div class="label">Annual saving</div>
+        <div class="value" id="saving">—</div>
+      </div>
+      <div class="compare-cell">
+        <div class="label">Saving %</div>
+        <div class="value" id="saving-pct">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comparison with other EU IP Box regimes</h2>
+    <table>
+      <thead>
+        <tr><th>Jurisdiction</th><th>Effective rate</th><th>Deduction</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>Cyprus (post-2026)</td><td>3.0%</td><td>80%</td></tr>
+        <tr><td>Cyprus (pre-2026)</td><td>2.5%</td><td>80%</td></tr>
+        <tr><td>Belgium</td><td>4.44%</td><td>85% (capped)</td></tr>
+        <tr><td>Luxembourg</td><td>5.2%</td><td>80%</td></tr>
+        <tr><td>Netherlands</td><td>7.0%</td><td>(reduced rate)</td></tr>
+        <tr><td>France</td><td>10.0%</td><td>(reduced rate)</td></tr>
+        <tr><td>United Kingdom</td><td>10.0%</td><td>(reduced rate)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How the calculation works</h2>
+    <p><strong>Effective rate</strong> = (1 − deduction) × corporate tax rate</p>
+    <p><strong>Post-2026:</strong> (1 − 0.80) × 15% = <strong>3.0%</strong></p>
+    <p><strong>Pre-2026:</strong> (1 − 0.80) × 12.5% = <strong>2.5%</strong></p>
+    <p><strong>Qualifying profit</strong> = Revenue − Direct costs</p>
+    <p><strong>Nexus-adjusted deduction</strong> = Qualifying profit × 80% × nexus fraction</p>
+    <p>Under OECD BEPS Action 5 (nexus approach), the deduction is limited by the ratio of qualifying R&amp;D expenditure to overall expenditure. In-house R&amp;D typically achieves a nexus fraction of 1.00.</p>
+    <p style="margin-top: 16px;">Full IP Box analysis: <a href="https://connorlegalllc.com/ip-box-cyprus-achieve-2-5-tax-rate-unlock-innovation-in-2025/">IP Box Cyprus — Connor Legal</a>.</p>
+  </div>
+
+  <footer>
+    <p>Curated by <a href="https://connorlegalllc.com/">Connor Legal LLC</a> — Boutique Commercial &amp; Corporate Law Firm, Nicosia, Cyprus.</p>
+    <p>Related resources:
+      <a href="https://connorlegalllc.com/cyprus-tax-reform-2026-what-businesses-directors-investors-must-know/">Full 2026 Tax Reform Analysis</a> ·
+      <a href="https://connorlegalllc.com/cyprus-holding-company-tax-benefits-legal-structure-and-best-practices/">Holding Company 2026</a> ·
+      <a href="https://connorlegalllc.com/practice-areas-cyprus/tax-cyprus-lawyers/">Tax Practice</a> ·
+      <a href="https://connorlegalllc.com/contact/">Contact</a>
+    </p>
+    <p class="disclaimer">This calculator is for illustrative purposes only. Actual tax liability depends on facts and circumstances including nexus expenditure, IP asset qualification, transfer pricing, and tax residency. Consult qualified Cyprus tax counsel. Not tax or legal advice.</p>
+  </footer>
+</div>
+
+<script>
+let mode = '2026';
+const RATES = {
+  '2026': { corp: 0.15, effective: 0.03, label: 'Post-2026 Reform' },
+  'pre':  { corp: 0.125, effective: 0.025, label: 'Pre-2026 Regime' }
+};
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-2026').classList.toggle('active', m === '2026');
+  document.getElementById('btn-pre').classList.toggle('active', m === 'pre');
+  compute();
+}
+
+function compute() {
+  const revenue = parseFloat(document.getElementById('revenue').value) || 0;
+  const costs = parseFloat(document.getElementById('costs').value) || 0;
+  const nexus = Math.max(0, Math.min(1, parseFloat(document.getElementById('nexus').value) || 0));
+
+  const qualifyingProfit = Math.max(0, revenue - costs);
+  const deduction = qualifyingProfit * 0.80 * nexus;
+  const taxableAfterDeduction = qualifyingProfit - deduction;
+
+  const corpRate = RATES[mode].corp;
+  const ipBoxTax = taxableAfterDeduction * corpRate;
+  const standardTax = qualifyingProfit * corpRate;
+  const saving = standardTax - ipBoxTax;
+  const savingPct = standardTax > 0 ? (saving / standardTax) * 100 : 0;
+  const effectiveRate = qualifyingProfit > 0 ? (ipBoxTax / qualifyingProfit) * 100 : 0;
+
+  document.getElementById('effective-rate').textContent = effectiveRate.toFixed(2) + '%';
+  document.getElementById('rate-detail').textContent =
+    RATES[mode].label + ' — (1 − 0.80 × ' + nexus.toFixed(2) + ') × ' + (corpRate * 100).toFixed(1) + '%';
+  document.getElementById('standard-tax').textContent = fmt(standardTax);
+  document.getElementById('ipbox-tax').textContent = fmt(ipBoxTax);
+  document.getElementById('saving').textContent = fmt(saving);
+  document.getElementById('saving-pct').textContent = savingPct.toFixed(1) + '%';
+}
+
+function fmt(n) {
+  return '€' + Math.round(n).toLocaleString('en-EU');
+}
+
+compute();
+</script>
+</body>
+</html>
